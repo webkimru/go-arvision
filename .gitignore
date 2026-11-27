@@ -1,0 +1,21 @@
+# Local environment & build artifacts
+.env
+bin/
+tmp/
+
+# SQLite database files (including WAL and shared-memory files)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# JetBrains / GoLand IDE
+.idea/
+*.iml
+
+# macOS Finder metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
