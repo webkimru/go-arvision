@@ -1,0 +1,71 @@
+{{ extends "layouts/base.jet" }}
+
+{{ block head() }}
+<style>
+    body { width: 100%; overflow-x: visible; }
+    .works_wrap img { padding: 10px; }
+    .delpadding { padding: 0; }
+    .works { padding-top: 0; }
+    .txt { text-align: left; padding-left: 20px; padding-right: 20px; }
+    .txt a { color: #a3d3f3; text-decoration: underline; }
+    .txt a:hover { color: #fff; }
+    .blue { font-size: 22px; }
+    h1 { text-align: center; margin: 20px 0 30px; }
+</style>
+{{ end }}
+
+{{ block body() }}
+<header id="standalone-header">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 w-fix-180">
+                <div class="logo">
+                    <a href="/"><img src="/i/logo.png" alt="ARvision"></a>
+                </div>
+            </div>
+            <div class="col-md-10 crop-fix-180">
+                <div class="topmenu uc">
+                    <a href="/">портфолио</a>
+                    <a href="/about">об авторе</a>
+                    <a href="/contacts">контакты</a>
+                </div>
+                <div class="order"><a href="/order" class="btn-order">ЗАДАТЬ ВОПРОС</a></div>
+                <div class="phone"><a href="tel:+79060347896">+7 (906) 034-78-96</a></div>
+            </div>
+        </div>
+    </div>
+</header>
+<script>
+    if (window.self !== window.top) {
+        var hdr = document.getElementById("standalone-header");
+        if (hdr) hdr.style.display = "none";
+    }
+</script>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <h1>{{ .Data.H1 != "" ? .Data.H1 : .Data.Name }}</h1>
+            {{ if .Data.Anons != "" }}
+                {{ raw(.Data.Anons) }}
+            {{ else if .Data.Descr != "" }}
+                {{ raw(.Data.Descr) }}
+            {{ end }}
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 delpadding">
+            <div class="works_wrap cntr">
+                {{ range _, shot := .Data.Screenshots }}
+                <img src="/i/f/projects/big/{{ shot.Img }}" alt="{{ .Data.Name }}">
+                {{ end }}
+
+                <br><br><a href="/" class="blue btn-order" target="_top">Ещё примеры созданных сайтов</a><br><br>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{ end }}

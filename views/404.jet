@@ -1,0 +1,31 @@
+{{ extends "layouts/base.jet" }}
+
+{{ block body() }}
+<header>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 w-fix-180">
+                <div class="logo"><a href="/"><img src="/i/logo.png" alt="ARvision"></a></div>
+            </div>
+            <div class="col-md-10 crop-fix-180">
+                <div class="topmenu uc">
+                    <a href="/">портфолио</a>
+                    <a href="/about">об авторе</a>
+                    <a href="/contacts">контакты</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12 cntr" style="padding: 60px 15px;">
+            <h1>404 — Страница не найдена</h1>
+            <p>Возможно, она была перемещена или удалена.</p>
+            <br>
+            <a href="/" class="btn-order">Вернуться на главную</a>
+        </div>
+    </div>
+</div>
+{{ end }}

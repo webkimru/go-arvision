@@ -1,0 +1,86 @@
+{{ extends "layouts/base.jet" }}
+
+{{ block head() }}
+<style>
+    .form-wrap { padding: 0 15px; }
+    #sorder input, #sorder textarea, #sorder button {
+        font-family: inherit;
+        font-size: inherit;
+        line-height: inherit;
+    }
+</style>
+{{ end }}
+
+{{ block body() }}
+<header id="standalone-header">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 w-fix-180">
+                <div class="logo"><a href="/"><img src="/i/logo.png" alt="ARvision"></a></div>
+            </div>
+            <div class="col-md-10 crop-fix-180">
+                <div class="topmenu uc">
+                    <a href="/">портфолио</a>
+                    <a href="/about">об авторе</a>
+                    <a href="/contacts">контакты</a>
+                </div>
+                <div class="phone"><a href="tel:+79060347896">+7 (906) 034-78-96</a></div>
+            </div>
+        </div>
+    </div>
+</header>
+<script>
+    if (window.self !== window.top) {
+        var hdr = document.getElementById("standalone-header");
+        if (hdr) hdr.style.display = "none";
+    }
+</script>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-wrap">
+                <form id="sorder" action="/order" method="post">
+                    <h1 class="cntr">Задать вопрос</h1>
+
+                    {{ if .Error != "" }}
+                    <p style="color:#ff8a80;font-weight:bold;margin-bottom:15px;">{{ .Error }}</p>
+                    {{ end }}
+
+                    {{ if .Success != "" }}
+                    <p style="color:#a3d3f3;font-weight:bold;margin:20px 0;">{{ .Success }}</p>
+                    {{ else }}
+                    <input type="hidden" name="topic" value="Заявка">
+                    <input type="text" name="name" placeholder="*Ваше имя..." value="{{ .Data != nil ? .Data.Name : "" }}" required />
+                    <input type="text" name="phone" placeholder="*Номер телефона..." value="{{ .Data != nil ? .Data.Phone : "" }}" required />
+                    <input type="text" name="email" placeholder="E-mail..." value="{{ .Data != nil ? .Data.Email : "" }}" />
+                    <textarea name="order" placeholder="Тут может быть ваш вопрос...">{{ .Data != nil ? .Data.Message : "" }}</textarea>
+                    <button type="submit" id="send" class="btn-order">Отправить</button>
+                    {{ end }}
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{ end }}
+
+{{ block scripts() }}
+<script>
+window.addEventListener("load", function() {
+    if (typeof $.opopup !== "function") {
+        $.opopup = function(opts) {
+            if (opts && opts.content) {
+                $(".order-msg").remove();
+                var $msg = $('<div class="order-msg" style="margin: 140px 0; text-align: center; font-size: 16px; color: #cacaca;">' + opts.content + '</div>');
+                $("#sorder").before($msg);
+                if (typeof statSend !== "undefined" && statSend) {
+                    $("#sorder").hide();
+                }
+            }
+        };
+    }
+});
+
+</script>
+{{ end }}
+

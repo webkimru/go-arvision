@@ -1,0 +1,67 @@
+{{ extends "layouts/base.jet" }}
+
+{{ block body() }}
+<header id="standalone-header">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 w-fix-180">
+                <div class="logo"><a href="/"><img src="/i/logo.png" alt="ARvision"></a></div>
+            </div>
+            <div class="col-md-10 crop-fix-180">
+                <div class="topmenu uc">
+                    <a href="/">портфолио</a>
+                    <a href="/about">об авторе</a>
+                    <a href="/contacts" class="active">контакты</a>
+                </div>
+                <div class="order"><a href="/order" class="btn-order">ЗАДАТЬ ВОПРОС</a></div>
+                <div class="phone"><a href="tel:+79060347896">+7 (906) 034-78-96</a></div>
+            </div>
+        </div>
+    </div>
+</header>
+<script>
+    if (window.self !== window.top) {
+        var hdr = document.getElementById("standalone-header");
+        if (hdr) hdr.style.display = "none";
+    }
+</script>
+
+<div class="container-fluid content">
+    <div class="row">
+        <div class="col-md-12" style="padding: 0 40px 550px 40px;">
+            <h1>Об авторе</h1>
+            <div style="float:right;padding:3px;border:1px solid #5b5b5b;margin:0px 20px 10px 20px;"><img src="/i/ayakimchuk-02.jpg" style="width:150px;display:block;padding:0;" alt="Якимчук Алексей Александрович"></div>
+            <p>Зовут меня Алексей. Родился в городе Усолье-Сибирское Иркутской области <nobr>в 1978 году</nobr>.</p>
+            <ul>
+                <li>
+                    <b>1997</b> &mdash; Окончил лицей №1 в своем городе, где успешно защитился в программе для молодежи и школьников «Шаг в будущее».
+                    Получил свидетельства участия <nobr>за созданные</nobr> игры <a href="https://webkim.ru/files/ayakimchuk-cert-treasure-hunters.pdf" target="_blank">«Искатели сокровищ» ⧉</a> и <a href="https://webkim.ru/files/ayakimchuk-cert-pole-chudes.pdf" target="_blank">«Поле чудес» ⧉</a>, подписанные ректором легендарной Бауманки.
+                    За игру в виде программы контроля знаний «Поле чудес» получил <a href="https://webkim.ru/files/ayakimchuk-diploma-pole-chudes.pdf" target="_blank">диплом ⧉</a>. <nobr>Мои работы</nobr> дали мне <a href="https://webkim.ru/files/ayakimchuk-thanks-mother.pdf" target="_blank">право выбора учебы в Иркутском университете имени Жданова или Бауманском университете ⧉</a>.
+                    Через год после окончания лицея получил <a href="https://webkim.ru/files/ayakimchuk-press-mayor-award.pdf" target="_blank">премию от мэра города ⧉</a> в качестве материальной помощи.
+                </li>
+                <li><b>2002</b> &mdash; Окончил Московский Государственный Технический Университет <nobr>им. Н. Э. Баумана</nobr>, специальность «Оптико-электронные приборы и системы».</li>
+                <li><b>2004–2005</b> &mdash; Работал веб-мастером в совместных с @Mail.Ru проектах (до 80 000 посетителей в сутки): <a href="/portfolio/2004/portal-soft-Mail-Ru" target="_blank">soft.mail.ru ⧉</a>, <a href="/portfolio/2004/portal-sysadmin-mail-ru" target="_blank">sysadmin.mail.ru ⧉</a> и др. Параллельно подтвердил квалификацию в Учебном центре «Специалист» при МГТУ им. Н. Э. Баумана, получив сертификаты <a href="https://webkim.ru/files/ayakimchuk-cert-html-2005.pdf" target="_blank">HTML Specialist ⧉</a> и <a href="https://webkim.ru/files/ayakimchuk-cert-webdesign-2005.pdf" target="_blank">Web-design ⧉</a>.</li>
+                <li><b>2005–2006</b> &mdash; Осуществлял поддержку и разработку сайтов в международном сетевом BTL-агентстве «Bounty Euro RSCG Russia»: <a href="/portfolio/2006/Online-zhurnal-myagkov" target="_blank">онлайн-журнал зонтичного бренда «Мягков» ⧉</a>, сайт кадрового центра по найму промоперсонала и корпоративный сайт агентства.</li>
+                <li><b>2007–2009</b> &mdash; Перешел в сферу технического обслуживания по своей бауманской специальности: занимался ремонтом и настройкой геодезического оборудования Nikon и Trimble.</li>
+                <li><b>2008</b> &mdash; Параллельно с основной инженерной работой по вечерам и выходным создавал портал для фанатов сериала «LOST» &mdash; <a href="https://lost1.ru" target="_blank">https://lost1.ru ⧉</a>. Это настоящий цифровой памятник эпохи «войны браузеров», когда к верстке предъявлялись жесткие требования для корректной работы во всех популярных браузерах. Реализовал на проекте многосайтовость, <a href="https://webkim.ru/files/ayakimchuk-lost1-messenger.png" target="_blank">веб-мессенджер ⧉</a>, личные сообщения, <a href="https://webkim.ru/files/ayakimchuk-lost1-top-heroes.png" target="_blank">рейтинги персонажей и актеров ⧉</a>, <a href="https://webkim.ru/files/ayakimchuk-lost1-elo-rating.png" target="_blank">голосование по алгоритму Эло ⧉</a>, фанзону и систему ролей, где администратор назначает модераторов, <nobr>а участники</nobr> могут сами добавлять контент. <a href="https://webkim.ru/files/ayakimchuk-lost1-stats-2010.png" target="_blank">На пике популярности сериала сайт посещало <nobr>до 7 000</nobr> человек <nobr>в сутки ⧉</nobr></a>.</li>
+                <li><b>2010–2016</b> &mdash; Занимался разработкой, мобильной адаптацией и продвижением сайтов для компаний малого бизнеса. В том числе долгое время вел около десятка проектов для бизнес-коучей с образованием Executive MBA: обеспечивал полный цикл привлечения трафика (SEO, ведение кампаний в Яндекс.Директ и Google AdWords, написание текстов, техническая разметка сайтов) и повышал конверсию с помощью веб-калькуляторов, форм предзаказа и бронирования. Также организовал переезд проектов с хостинга Студии Артемия Лебедева, кратно сократив затраты на инфраструктуру.</li>
+                <li><b>2017</b> &mdash; После 17 лет в веб-разработке перешёл к созданию высоконагруженных решений и backend-архитектуре. Продолжение и актуальный опыт — на сайте <a href="https://webkim.ru/about/" target="_blank">webkim.ru/about/ ⧉</a>.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<style>
+    body         {background-color: #434343}
+    .content a {color:#a3d3f3 !important}
+    .content ul:not(.content ul ul) {
+      padding-inline-start: 0 !important;
+      list-style: none;
+    }
+    .content ul li {
+      margin-bottom: 1em;
+    }
+    .content ul li:last-child {
+      margin-bottom: 0;
+    }
+</style>
+{{ end }}

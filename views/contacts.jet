@@ -1,0 +1,39 @@
+{{ extends "layouts/base.jet" }}
+
+{{ block body() }}
+<header id="standalone-header">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 w-fix-180">
+                <div class="logo"><a href="/"><img src="/i/logo.png" alt="ARvision"></a></div>
+            </div>
+            <div class="col-md-10 crop-fix-180">
+                <div class="topmenu uc">
+                    <a href="/">портфолио</a>
+                    <a href="/about">об авторе</a>
+                    <a href="/contacts" class="active">контакты</a>
+                </div>
+                <div class="order"><a href="/order" class="btn-order">ЗАДАТЬ ВОПРОС</a></div>
+                <div class="phone"><a href="tel:+79060347896">+7 (906) 034-78-96</a></div>
+            </div>
+        </div>
+    </div>
+</header>
+<script>
+    if (window.self !== window.top) {
+        var hdr = document.getElementById("standalone-header");
+        if (hdr) hdr.style.display = "none";
+    }
+</script>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12" style="padding-left: 30px;"><br>
+            <span style="display: inline-block; width: 190px; text-align: right;">Меня зовут</span> Алексей
+            <span style="display: inline-block; width: 190px; text-align: right;">Телефон:</span> <a href="tel:+79060347896">+7 (906) 034-78-96</a><br>
+            <span style="display: inline-block; width: 190px; text-align: right;">Город:</span> Хотьково
+            <span style="display: inline-block; width: 190px; text-align: right;">E-mail:</span> <a href="mailto:ayakimchuk@mail.ru">ayakimchuk@mail.ru</a>
+        </div>
+    </div>
+</div>
+{{ end }}

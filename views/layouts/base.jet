@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ .Title }}</title>
+    {{ if .Description != "" }}<meta name="description" content="{{ .Description }}">{{ end }}
+    <meta name="author" content="Алексей Якимчук">
+    <meta name="copyright" content="© 2000–2026 ARVision — Алексей Якимчук">
+    <meta name="robots" content="{{ if .Robots != "" }}{{ .Robots }}{{ else }}index, follow{{ end }}">
+    {{ if .Canonical != "" }}<link rel="canonical" href="{{ .Canonical }}">{{ end }}
+
+    <meta property="og:type" content="{{ if .OGType != "" }}{{ .OGType }}{{ else }}website{{ end }}">
+    <meta property="og:site_name" content="ARVision">
+    <meta property="og:title" content="{{ if .OGTitle != "" }}{{ .OGTitle }}{{ else }}{{ .Title }}{{ end }}">
+    {{ if .OGDescription != "" || .Description != "" }}<meta property="og:description" content="{{ if .OGDescription != "" }}{{ .OGDescription }}{{ else }}{{ .Description }}{{ end }}">{{ end }}
+    {{ if .Canonical != "" }}<meta property="og:url" content="{{ .Canonical }}">{{ end }}
+    <meta property="og:image" content="{{ if .OGImage != "" }}{{ .OGImage }}{{ else }}https://arvision.ru{{ end }}">
+    {{ if .JSONLD != "" }}
+    <script type="application/ld+json">
+    {{ raw: .JSONLD }}
+    </script>
+    {{ end }}
+
+    <link rel="stylesheet" href="/_custom.css?2">
+    <link rel="stylesheet" href="/_fonts.css">
+    <link rel="stylesheet" href="/_header.css">
+    <link rel="stylesheet" href="/_main.css">
+    <link rel="stylesheet" href="/_media.css">
+    <link rel="stylesheet" href="/libs/animate/animate.css">
+    <link rel="stylesheet" href="/libs/fancybox/jquery.fancybox.css">
+    <link rel="stylesheet" href="/libs/nav-icons/style.css">
+
+    <link rel="shortcut icon" href="/i/favicon/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/i/favicon/logo.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/i/favicon/logo.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/i/favicon/logo.png">
+
+    {{ block head() }}{{ end }}
+</head>
+<body>
+
+{{ block body() }}{{ end }}
+
+<div class="hidden"></div>
+<span class="nav up"></span>
+
+<script src="/libs/modernizr/modernizr.js"></script>
+<script src="/libs/jquery/jquery-1.11.2.min.js"></script>
+<script src="/libs/waypoints/waypoints.min.js"></script>
+<script src="/libs/animate/animate-css.js"></script>
+<script src="/libs/plugins-scroll/plugins-scroll.js"></script>
+<script src="/libs/fancybox/jquery.fancybox.pack.js"></script>
+<script src="/libs/masonry/masonry.min.js"></script>
+<script src="/libs/easing/jquery.easing.1.3.min.js"></script>
+<script src="/libs/ScrollTo/jquery.scrollTo.min.js"></script>
+<script src="/js/common.js"></script>
+
+{{ block scripts() }}{{ end }}
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+(function (d, w, c) {
+    (w[c] = w[c] || []).push(function() {
+        try {
+            w.yaCounter33297887 = new Ya.Metrika({ id:33297887, clickmap:true, trackLinks:true, accurateTrackBounce:true });
+        } catch(e) { }
+    });
+    var n = d.getElementsByTagName("script")[0], s = d.createElement("script"), f = function () { n.parentNode.insertBefore(s, n); };
+    s.type = "text/javascript"; s.async = true; s.src = "https://yandex.ru";
+    if (w.opera == "[object Opera]") { d.addEventListener("DOMContentLoaded", f, false); } else { f(); }
+})(document, window, "yandex_metrika_callbacks");
+</script>
+<noscript><div><img src="https://yandex.ru" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+</body>
+</html>

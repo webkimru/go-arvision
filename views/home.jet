@@ -1,12 +1,161 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ .AppCfg.App.BuildName }}</title>
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
-<body>
-    <h1>{{ .AppCfg.App.BuildName }} работает!</h1>
-    <p>Текущее время сервера: {{ now }}</p>
-</body>
-</html>
+{{ extends "layouts/base.jet" }}
+
+{{ block body() }}
+<header>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 w-fix-180">
+                <div class="logo">
+                    <a href="/"><img src="/i/logo.png" alt="ARvision"></a>
+                </div>
+                <div class="phone-480"><a href="tel:+79060347896">+7 (906) 034-78-96</a></div>
+            </div>
+            <div class="col-md-10 crop-fix-180">
+                <div class="topmenu uc">
+                    <a href="/about" class="popup">об авторе</a>
+                    <a href="/contacts" class="popup contacts">контакты</a>
+                </div>
+                <div class="order"><a href="/order" class="btn-order popup">ЗАДАТЬ ВОПРОС</a></div>
+                <div class="s-768"><a href="/order" class="btn-order popup">ВОПРОС</a></div>
+                <div class="phone"><a href="tel:+79060347896">+7 (906) 034-78-96</a></div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="main">
+            <div class="col-md-1 w-fix-70">
+                <div class="years">
+                    {{ range _, group := .Data }}
+                    <a href="#y{{ group.Year }}" class="scroll">{{ group.Year }}</a>
+                    {{ end }}
+                </div>
+            </div>
+            <div class="col-md-9 crop-fix-70">
+                {{ range _, group := .Data }}
+                <div class="works_wrap">
+                    <div class="works" id="y{{ group.Year }}">
+                        <div class="hr">{{ group.Year }}</div>
+                        {{ range _, work := group.Works }}
+                        <div class="work">
+                            <a href="/portfolio/{{ work.Year }}/{{ work.SeoPath }}" class="wpopup">
+                                <img src="/i/f/projects/{{ work.CoverImage }}" alt="{{ work.Name }}">
+                            </a>
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+                {{ end }}
+            </div>
+            <div class="col-md-3">
+                <div class="features">
+                    <div class="srvs">
+                        <h1 style="font-size:22px;margin-bottom:30px">Web-разработчик Алексей&nbsp;Якимчук</h1>
+                        <h2>ЛИЧНЫЕ ДОСТИЖЕНИЯ</h2>
+                        <ul>
+                            <li>2017 Свой CMF</li>
+                            <li>2015 Первый адаптивный сайт</li>
+                            <li>2013 Ротатор товаров</li>
+                            <li>2011 Веб-мессенджер</li>
+                            <li>2009 Мобильная версия сайта</li>
+                            <li>2008 Свой портал</li>
+                            <li>2007 Своя CMS</li>
+                            <li>2005 Flash-баннер (script)</li>
+                            <li>2004 CD-каталог с поиском</li>
+                            <li>2003 Интернет-магазин</li>
+                            <li>2001 Корп.сайт</li>
+                            <li>1994 Игры на Бейсике</li>
+                        </ul>
+                    </div>
+                </div>
+                <br><br>
+                <div class="features">
+                    <div class="srvs">
+                        <h2>РЕЗУЛЬТАТЫ В ПРОЕКТАХ</h2>
+                        <ul>
+                            <li>Создал более 100 сайтов</li>
+                            <li>Уменьшил отказы на сайте в 2 раза</li>
+                            <li>Google PageSpeed Insights от 90 до 100</li>
+                            <li>Увеличил просмотры каталога в 5 раз</li>
+                            <li>Сократил расходы на SEO в 10 раз</li>
+                            <li>Сократил расходы на РК в 10 раз</li>
+                            <li>Оценка аккаунта Яндекс.Директ 10 из 10</li>
+                            <li>Уменьшил расходы на хостинг в 10 раз</li>
+                            <li>Увеличил посещаемость в 2,5 раза</li>
+                            <li>Увеличил продажи в 1,5 раза</li>
+                            <li>Увеличил запросы в топ-10 в 2 раза</li>
+                        </ul>
+                    </div>
+                    <div class="srvs">
+                        <h2>РАБОТЫ НА CMS/CMF</h2>
+                        <ul>
+                            <li>Laravel</li>
+                            <li>Yii2</li>
+                            <li>Django</li>
+                            <li>Bitrix</li>
+                            <li>MODX</li>
+                            <li>Joomla</li>
+                            <li>WordPress</li>
+                            <li>Admini (Своя)</li>
+                            <li>OpenCart</li>
+                        </ul>
+                    </div>
+                    <div class="srvs">
+                        <h2>ОПЫТ</h2>
+                        <ul>
+                            <li>Создание Landing Page, сайтов-визиток, корпоративных сайтов, интернет-магазинов, порталов</li>
+                            <li>Создание адаптивной верстки с нуля или модернизация имеющейся на адаптивную</li>
+                            <li>Техническая поддержка сайтов</li>
+                            <li>Администрирование UNIX-серверов</li>
+                            <li>Подбор хостинга, размещение на хостинге</li>
+                            <li>Подбор и покупка доменов</li>
+                            <li>Проведение аудита сайтов, аудита рекламных кампаний, seo-аудит</li>
+                            <li>Повышение эффективности сайта, РК</li>
+                            <li>SEO. Подготовка и продвижение</li>
+                            <li>Ведение рекламных кампаний (РК) в Яндекс.Директ и Google.Adwords</li>
+                            <li>Настройка целей, меток, счетчиков Яндекс.Метрики, Google Analytics</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container-fluid">
+        <div class="row"><br><br>
+            <div class="bottommenu uc">
+                <a href="/about" class="popup">об авторе</a>
+                <a href="/contacts" class="popup">контакты</a>
+            </div>
+            <div class="phone"><a href="tel:+79060347896">+7 (906) 034-78-96</a></div>
+        </div>
+        <div class="row"><br>
+            Выше представлены примеры моих работ: адаптивный сайт, landing page, корпоративный сайт, интернет-магазин, портал и т.п.
+        </div>
+    </div>
+</footer>
+{{ end }}
+
+{{ block scripts() }}
+<script>
+    window.addEventListener("DOMContentLoaded", function() {
+        var relayout = function() {
+            if (window.jQuery && jQuery.fn.masonry) {
+                jQuery(".works").masonry("layout");
+            }
+        };
+        document.querySelectorAll(".works img").forEach(function(img) {
+            if (!img.complete) {
+                img.addEventListener("load", relayout);
+                img.addEventListener("error", relayout);
+            }
+        });
+        window.addEventListener("load", relayout);
+    });
+</script>
+
+{{ end }}
