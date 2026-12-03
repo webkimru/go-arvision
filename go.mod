@@ -1,4 +1,4 @@
-module github.com/webkimru/go-web-starter
+module github.com/webkimru/go-arvision
 
 go 1.27.3
 
