@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/webkimru/go-web-starter/pkg/logger"
+	"github.com/webkimru/go-arvision/pkg/logger"
 )
 
 const maxFormSize = 10 << 20 // 10 MB limit to protect limited VPS memory from oversized POST payloads

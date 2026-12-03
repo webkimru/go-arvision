@@ -2,47 +2,84 @@ package app
 
 import (
 	"net/http"
+	"os"
+	"path/filepath"
 
 	"github.com/go-chi/chi/v5"
 	chimw "github.com/go-chi/chi/v5/middleware"
 
-	"github.com/webkimru/go-web-starter/internal/app/handlers"
-	"github.com/webkimru/go-web-starter/internal/app/middleware"
-	"github.com/webkimru/go-web-starter/pkg/logger"
+	"github.com/webkimru/go-arvision/internal/app/handlers"
+	"github.com/webkimru/go-arvision/internal/app/middleware"
+	"github.com/webkimru/go-arvision/pkg/logger"
 )
 
-// Routes configures the HTTP router, middlewares, and endpoint mappings.
+// Routes configures HTTP routing and middleware.
 type Routes struct {
 	handlers  *handlers.Handlers
 	staticDir string
-	l         *logger.Log
+	log       *logger.Log
 }
 
-// NewRoutes initializes a Routes builder with its required handlers and static assets directory.
-func NewRoutes(handlers *handlers.Handlers, staticDir string, l *logger.Log) *Routes {
+// NewRoutes creates a Routes instance.
+func NewRoutes(h *handlers.Handlers, staticDir string, l *logger.Log) *Routes {
 	return &Routes{
-		handlers:  handlers,
+		handlers:  h,
 		staticDir: staticDir,
-		l:         l,
+		log:       l,
 	}
 }
 
-// Routes builds and returns the configured chi HTTP handler.
+// Routes builds and returns the configured chi.Mux router.
 func (r *Routes) Routes() http.Handler {
 	mux := chi.NewRouter()
 
-	// Trust X-Forwarded-For only from the local reverse proxy (Caddy) to prevent IP spoofing.
-	// Handlers can retrieve the resolved client IP via: ip := chimw.GetClientIP(r.Context())
-	mux.Use(chimw.ClientIPFromXFF("127.0.0.1/32", "::1/128"))
 	mux.Use(chimw.Recoverer)
-	mux.Use(middleware.MethodOverride(r.l))
+	mux.Use(middleware.MethodOverride(r.log))
 
+	// Application pages
 	mux.Get("/", r.handlers.HomeHTML)
-	mux.Get("/blank", r.handlers.BlankHTML)
+	mux.Get("/about", r.handlers.AboutHTML)
+	mux.Get("/contacts", r.handlers.ContactsHTML)
+	mux.Get("/order", r.handlers.OrderHTML)
+	mux.Post("/order", func(w http.ResponseWriter, req *http.Request) {
+		if middleware.IsAJAX(req) {
+			r.handlers.OrderAJAXPost(w, req)
+			return
+		}
+		r.handlers.OrderPost(w, req)
+	})
 
-	// Serve static assets directly for local development; in production Caddy intercepts /static/* first.
-	fileServer := http.StripPrefix("/static/", http.FileServer(http.Dir(r.staticDir)))
-	mux.Handle("/static/*", fileServer)
+	// Portfolio item pages & short links
+	mux.Get("/portfolio/{year}", r.handlers.PortfolioYearHTML)
+	mux.Get("/portfolio/{year}/{slug}", r.handlers.WorkHTML)
+	mux.Get("/x/{xpath}", r.handlers.ShortWorkHTML)
+
+	// Serve any existing static asset from staticDir (/i/*, /libs/*, /js/*, /v/*, /*.css),
+	// otherwise render the custom 404 page.
+	fileServer := http.FileServer(http.Dir(r.staticDir))
+	mux.NotFound(func(w http.ResponseWriter, req *http.Request) {
+		if r.staticFileExists(req.URL.Path) {
+			fileServer.ServeHTTP(w, req)
+			return
+		}
+		r.handlers.NotFoundHTML(w, req)
+	})
 
 	return mux
+}
+
+func (r *Routes) staticFileExists(urlPath string) bool {
+	clean := filepath.Clean("/" + urlPath)
+	fullPath := filepath.Join(r.staticDir, filepath.FromSlash(clean))
+
+	info, err := os.Stat(fullPath)
+	if err != nil {
+		return false
+	}
+	if !info.IsDir() {
+		return true
+	}
+	// Allow directory URLs only if they contain an index.html (e.g. /v/lavra-master/)
+	indexInfo, err := os.Stat(filepath.Join(fullPath, "index.html"))
+	return err == nil && !indexInfo.IsDir()
 }

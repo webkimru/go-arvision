@@ -8,14 +8,14 @@ import (
 
 	"github.com/CloudyKit/jet/v6"
 
-	"github.com/webkimru/go-web-starter/internal/app/config"
-	"github.com/webkimru/go-web-starter/internal/app/handlers"
-	"github.com/webkimru/go-web-starter/internal/app/repository/inmemory"
-	"github.com/webkimru/go-web-starter/internal/service"
-	"github.com/webkimru/go-web-starter/migrations"
-	"github.com/webkimru/go-web-starter/pkg/httpserver"
-	"github.com/webkimru/go-web-starter/pkg/logger"
-	"github.com/webkimru/go-web-starter/pkg/sqlite"
+	"github.com/webkimru/go-arvision/internal/app/config"
+	"github.com/webkimru/go-arvision/internal/app/handlers"
+	sqliterepo "github.com/webkimru/go-arvision/internal/app/repository/sqlite"
+	"github.com/webkimru/go-arvision/internal/service"
+	"github.com/webkimru/go-arvision/migrations"
+	"github.com/webkimru/go-arvision/pkg/httpserver"
+	"github.com/webkimru/go-arvision/pkg/logger"
+	"github.com/webkimru/go-arvision/pkg/sqlite"
 )
 
 func Run(cfg *config.Config) {
@@ -70,7 +70,8 @@ func Run(cfg *config.Config) {
 	}
 	views := jet.NewSet(loader, viewsOpts...)
 
-	s := service.New(inmemory.New())
+	repo := sqliterepo.New(db.DB)
+	s := service.New(repo)
 	h := handlers.New(views, s, cfg, l)
 	r := NewRoutes(h, cfg.Static.Dir, l)
 

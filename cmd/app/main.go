@@ -4,11 +4,11 @@ import (
 	"log"
 	"runtime"
 
-	"github.com/webkimru/go-web-starter/internal/app"
-	"github.com/webkimru/go-web-starter/internal/app/config"
+	"github.com/webkimru/go-arvision/internal/app"
+	"github.com/webkimru/go-arvision/internal/app/config"
 )
 
-const appName = "GoWebStarter"
+const appName = "ARVision"
 
 // Build metadata injected at compile time via -ldflags to identify the running binary in logs.
 var (
