@@ -1,0 +1,9 @@
+User-agent: Yandex
+Disallow: /v
+Host: http://arvision.ru/
+
+User-agent: Googlebot
+Disallow: /v
+
+User-agent: *
+Disallow: /v

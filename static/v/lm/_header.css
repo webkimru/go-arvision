@@ -1,0 +1,365 @@
+body {
+	font-family: sans-serif;
+	font-size: 16px;
+	min-width: 320px;
+	position: relative;
+	line-height: 1.6;
+	font-family: "MerriweatherRegular", sans-serif;
+	overflow-x: hidden;
+}
+a {
+	color:#00819e;
+	text-decoration: underline;
+}
+
+.top-mnu-wrap {
+	background: #4d4f4f;
+	padding:10px 0 12px 0;
+}
+.topmenu {
+	font-family: "MartaRegular";
+	font-size: 14px;
+	text-transform: uppercase;
+}
+.topmenu ul, .leftmenu ul {
+	margin: 0;
+	padding: 0;
+	list-style-type: none;
+}
+.topmenu ul li {
+	display: inline-block;
+	margin:0px 0px 0px 15px;
+	text-shadow: 2px 2px 4px #000;
+}
+.topmenu ul li:nth-child(4) {
+	width:301px;
+}
+.topmenu ul li:last-child {
+	margin-right:0;
+}
+.topmenu ul li:first-child {
+	margin-left:6px;
+}
+.topmenu ul li.act a {
+	color:#fdd670;
+}
+.topmenu a {
+	color:#fefefe;
+	text-decoration: none;
+}
+.logo {
+	position:absolute;
+	top:-12px;
+	z-index: 1;
+	margin-left: -211px;
+}
+.h-top-wrap .h,
+.h-top-wrap .h-descr {
+	font-family: "MartaRegular";
+	text-transform: uppercase;
+}
+.h-top-wrap .h {
+	font-size: 58px;
+	color:#c5531f;
+	letter-spacing: 2.5px;
+}
+.h-top-wrap .h-descr {
+	color: #7a7d7d;
+	font-size: 24px;
+	position: relative;
+	top:-20px;
+	letter-spacing: 1.1px;
+}
+.h-top-wrap {
+	position: relative;
+	top:50px;
+	z-index: 15;
+}
+.items_block {
+	width:90%;
+	margin:0 auto;
+	text-align: center;
+}
+.ib-item1 {
+	width:230px;
+	text-align: center;
+	display: inline-block;
+	margin-right:30px;
+	margin-bottom: 30px;
+}
+.ib-i-h {
+	background-color:#fff;
+	font-family: "MerriweatherRegular";
+	font-size: 12px;
+	padding:15px 15px 12px 15px;
+	text-transform: uppercase;
+	border:1px solid #a1a1a1;
+	color:#636363;
+}
+.ib-i-price, .ars-price {
+	font-weight: bold;
+	font-size: 20px;
+	font-family: "MerriweatherBold";
+}
+.ars-price {
+	font-size: 20px !important;
+	font-family: "MerriweatherBold" !important;
+}
+.ic-1 {
+	background-color:#b92c00;
+	color:#fff;
+}
+.ic-2 {
+	background-color: #006d86;
+	color:#fff;
+}
+.ic-3 {
+	background-color: #908d00;
+	color:#fff;
+}
+.ic-4 {
+	background-color: #301d08;
+	color:#fff;
+}
+.ic-5 {
+	background-color: #57457d;
+	color:#fff;
+}
+.ic-6 {
+	background-color: #219889;
+	color:#fff;
+}
+.articles_tabs {
+	border-top:1px solid #cfcfcf;
+	border-bottom:1px solid #cfcfcf;
+	background-color: #f7f7f6;
+	font-family: "MerriweatherRegular";
+	padding-bottom: 50px;
+	margin-bottom:100px;
+	margin-top:30px;
+}
+ul.ars-tabs {
+	font-size: 17px;
+	list-style: none;
+	margin: 0 0 30px 0;
+	padding:0;
+}
+ul.ars-tabs li {
+	float:left;
+	padding:15px 40px 15px 40px;
+	color:#fff;
+	background-color: #7d7b77;
+	border-right:10px solid #636361;
+}
+ul.ars-tabs li:first-child {
+	padding-left: 0;
+}
+ul.ars-tabs li:last-child {
+	border:0;
+}
+ul.ars-tabs li.ars-act {
+	background-color:#f7f7f6;
+	color:#1d160d;
+}
+.ars-wrap {
+	width:90%;
+	margin: 0 auto;
+}
+.ars-wrap  p {
+	font-family: "MerriweatherLight";
+	font-size:14px;
+	text-align: justify;
+}
+.ars-wrap h1 {
+	font-size: 23px;
+	font-family: "MartaRegular";
+	font-weight: normal;
+	margin: 0;
+}
+.slider_wrap img {
+	max-width:100%;
+	height:auto;
+}
+.slider_wrap {
+	position: relative;
+}
+.next-button, .prev-button {
+	background-color: rgba(255, 255, 255, 0.5);
+	border-radius: 10em;
+	color: #c85a29;
+	cursor: pointer;
+	font-size: 80px;
+	padding: 0 25px;
+	position: absolute;
+	top: 30%;
+	z-index: 10;
+}
+.next-button {
+	right: 20px;
+}
+.prev-button {
+	left: 20px;
+}
+/*section*/
+.sect-htop-wrap {
+	width:90%;
+	//position: relative;
+	top:120px;
+	z-index: 15;
+	margin: 160px auto 10px auto;
+}
+.bg-h,
+.sect-htop-wrap .h {
+	font-family: "MartaRegular";
+	text-transform: uppercase;
+	font-size: 15px;
+	color:#c5531f;
+	background: url('img/1.gif') 0 center repeat-x;
+	text-align: center;
+}
+.sect-htop-wrap .h h1 {
+	background-color: #fff;
+	display: inline-block;
+	padding:0 20px 0 20px;
+	margin:0;
+	font-weight: normal;
+	letter-spacing: 1.1px;
+}
+.sect-htop-wrap .h-descr {
+	font-family: "MerriweatherLight";
+	color: #7a7d7d;
+	font-size: 15px;
+	position: relative;
+	top:15px;
+}
+.ib-section {
+	position: relative;
+	text-align: left;
+	margin-top: 30px;
+}
+.global-wrap {
+	width:90%;
+	margin:0 auto;
+	//overflow: hidden;
+}
+.leftmenu {
+	width:250px;
+	border:1px solid #a1a1a1;
+}
+.leftmenu ul {
+	padding:20px;
+}
+.leftmenu ul li {
+	font-family: "MerriweatherLight";
+	font-size: 15px;
+	text-transform: uppercase;
+	padding:0 0 10px 0;
+}
+.leftmenu ul li.act {
+	font-weight: bold;
+}
+.ib-section {
+	width:100% !important;
+	margin-left: 250px;
+	margin-bottom: 50px;
+}
+.ib-section .ib-item1 {
+	margin-right:0px;
+	margin-left:30px;
+}
+.red, .red a {
+	color:red;
+}
+.col-1,.col-2 {
+	float: left;
+}
+.col-1 {
+    margin-left: -90%; 
+	width:250px;
+}
+.col-2 {
+	width: 90%;
+}
+/*details*/
+.item-details {
+	margin-left:435px;
+}
+.ib-details {
+	width:100% !important;
+	margin: 50px 0 30px 0;
+}
+.pd-i-etc {
+	margin-top: 50px;
+}
+.pd-i-etc .h span {
+	font-size:28px; 
+	color:#474747;
+	padding:0 15px 0 15px;
+	background-color: #fff;
+}
+.zoom {
+	border:2px solid #bababa;
+	margin-bottom: 20px;
+}
+.zoom img {
+	width:100%;
+}
+.pg-details .col-1 {
+	width:435px;
+}
+.breadcrumbs {
+	margin-bottom:30px;
+}
+.item-details {
+	padding-left: 60px;
+	color:#4d4f4f;
+}
+.item-details h1 {
+	font-family: "MartaRegular";
+	text-transform: uppercase;
+	font-size: 30px;
+	color:#c5531f;
+	font-weight: normal;
+	margin: 0 0 10px 0;
+}
+.item-details .descr {
+	margin-bottom: 50px;
+}
+.tmb-img div {
+	width:130px;
+	height:130px;
+	border:2px solid #bababa;
+	line-height: 122px;
+	vertical-align: center;
+}
+.tmb-img div.act {
+	border:2px solid #d5845e;
+}
+.tmb-img div img {
+	width:100%;
+}
+.pd-i-btn {
+	text-transform: uppercase;
+	font-size: 16px;
+	background-color: #b02011;
+	color:#fff;
+	padding:7px 20px 6px 20px;
+}
+.butt {
+	//background-color: transparent;
+	border:medium none;
+	outline:none;
+}
+.i-price {
+	font-size: 20px !important;
+	font-family: "MerriweatherBold" !important;
+}
+/**/
+footer {
+	background-color: #4d4f4f;
+	height:300px;
+	clear: both;
+}
+.hidden {
+	display: none;
+}

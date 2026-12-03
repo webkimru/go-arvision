@@ -1,0 +1,99 @@
+@import "variables";
+
+@font-face {
+    font-family: 'nav-icons';
+    src:    url('#{$icomoon-font-path}/nav-icons.eot?oc9e8o');
+    src:    url('#{$icomoon-font-path}/nav-icons.eot?oc9e8o#iefix') format('embedded-opentype'),
+        url('#{$icomoon-font-path}/nav-icons.ttf?oc9e8o') format('truetype'),
+        url('#{$icomoon-font-path}/nav-icons.woff?oc9e8o') format('woff'),
+        url('#{$icomoon-font-path}/nav-icons.svg?oc9e8o#nav-icons') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+i {
+    /* use !important to prevent issues with browser extensions that change fonts */
+    font-family: 'nav-icons' !important;
+    speak: none;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+
+    /* Better Font Rendering =========== */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.in-cart {
+    &:before {
+        content: $in-cart;
+    }
+}
+.in-arr-back {
+    &:before {
+        content: $in-arr-back;
+    }
+}
+.in-arr-up {
+    &:before {
+        content: $in-arr-up;
+    }
+}
+.in-home {
+    &:before {
+        content: $in-home;
+    }
+}
+.in-bars1 {
+    &:before {
+        content: $in-bars1;
+    }
+}
+.in-bars2 {
+    &:before {
+        content: $in-bars2;
+    }
+}
+.in-bars3 {
+    &:before {
+        content: $in-bars3;
+    }
+}
+.in-bars4 {
+    &:before {
+        content: $in-bars4;
+    }
+}
+.in-bars6 {
+    &:before {
+        content: $in-bars6;
+    }
+}
+.in-bars5 {
+    &:before {
+        content: $in-bars5;
+    }
+}
+.in-close1 {
+    &:before {
+        content: $in-close1;
+    }
+}
+.in-close2 {
+    &:before {
+        content: $in-close2;
+    }
+}
+.in-close3 {
+    &:before {
+        content: $in-close3;
+    }
+}
+.in-close3a {
+    &:before {
+        content: $in-close3a;
+    }
+}
+

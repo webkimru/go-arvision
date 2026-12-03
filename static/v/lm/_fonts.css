@@ -1,0 +1,45 @@
+@font-face {
+	font-family: "RobotoRegular";
+	src: url("fonts/RobotoRegular/RobotoRegular.eot");
+	src: url("fonts/RobotoRegular/RobotoRegular.eot?#iefix") format("embedded-opentype"),
+	url("fonts/RobotoRegular/RobotoRegular.woff") format("woff"),
+	url("fonts/RobotoRegular/RobotoRegular.ttf") format("truetype");
+	font-style: normal;
+	font-weight: normal;
+}
+@font-face {
+	font-family: "MartaRegular";
+	src: url("fonts/MartaRegular/MartaRegular.eot");
+	src: url("fonts/MartaRegular/MartaRegular.eot?#iefix")format("embedded-opentype"),
+	url("fonts/MartaRegular/MartaRegular.woff") format("woff"),
+	url("fonts/MartaRegular/MartaRegular.ttf") format("truetype");
+	font-style: normal;
+	font-weight: normal;
+}
+@font-face {
+    font-family: "MerriweatherRegular";
+    src: url("fonts/MerriweatherRegular/MerriweatherRegular.eot");
+    src: url("fonts/MerriweatherRegular/MerriweatherRegular.eot?#iefix")format("embedded-opentype"),
+    url("fonts/MerriweatherRegular/MerriweatherRegular.woff") format("woff"),
+    url("fonts/MerriweatherRegular/MerriweatherRegular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+@font-face {
+    font-family: "MerriweatherBold";
+    src: url("fonts/MerriweatherBold/MerriweatherBold.eot");
+    src: url("fonts/MerriweatherBold/MerriweatherBold.eot?#iefix")format("embedded-opentype"),
+    url("fonts/MerriweatherBold/MerriweatherBold.woff") format("woff"),
+    url("fonts/MerriweatherBold/MerriweatherBold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+@font-face {
+    font-family: "MerriweatherLight";
+    src: url("fonts/MerriweatherLight/MerriweatherLight.eot");
+    src: url("fonts/MerriweatherLight/MerriweatherLight.eot?#iefix")format("embedded-opentype"),
+    url("fonts/MerriweatherLight/MerriweatherLight.woff") format("woff"),
+    url("fonts/MerriweatherLight/MerriweatherLight.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
