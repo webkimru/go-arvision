@@ -1,141 +1,140 @@
-# go-web-starter
+# ARVision — Архивное портфолио веб-разработки (2000–2017)
 
-Минималистичный стартовый шаблон веб-приложения на Go без Docker, заточенный под развертывание на VPS (Ubuntu + Caddy + systemd + SQLite).
+Веб-приложение архивного портфолио [arvision.ru](https://arvision.ru) (проекты, сайты, интернет-магазины и порталы за 2000–2017 годы), перенесённое со старого стека PHP + MySQL на Go + SQLite с сохранением оригинального интерфейса, URL-структуры и SEO-ссылок.
 
-## Стек
+Проект также служит практическим примером построения монолитного веб-приложения на базе шаблона [go-web-starter](https://github.com/webkimru/go-web-starter).
 
-* **Роутер:** [go-chi/chi/v5](https://github.com)
-* **Шаблонизатор:** [CloudyKit/jet/v6](https://github.com) (шаблоны загружаются с диска, в режиме `debug` обновляются без перезапуска)
-* **База данных:** SQLite без CGO ([modernc.org/sqlite](https://go.dev)) в режиме `WAL`
-* **Конфигурация:** [ilyakaznacheev/cleanenv](https://github.com) (`.env` локально, переменные окружения в продакшене)
-* **Логирование:** [go.uber.org/zap](https://uber.org)
+![ARVision — Архивное портфолио веб-разработки](static/i/arvision.png)
 
----
+## Основные возможности
+
+- **Лента портфолио по годам (`/`):** хронологический каталог проектов (2000–2017) с якорной навигацией (`#y2017` ... `#y2000`) и просмотром карточек в модальных окнах Fancybox.
+- **Карточки проектов и короткие ссылки:**
+    - Канонические ЧПУ-страницы `/portfolio/{year}/{slug}` с галереей скриншотов.
+    - Короткие редирект-ссылки `/x/{xpath}` и редиректы по годам `/portfolio/{year}` → `/#y{year}` (HTTP `301`).
+- **Информационные разделы и обратная связь:**
+    - Страницы «Об авторе» (`/about`) и «Контакты» (`/contacts`), работающие как внутри модальных окон (`iframe`), так и при прямом открытии в браузере.
+    - Форма «Задать вопрос» (`GET /order`, `POST /order`) с поддержкой обычных HTML-запросов и jQuery AJAX (`X-Requested-With: XMLHttpRequest`) и сохранением заявок в SQLite (`T_orders`).
+- **SEO и микроразметка:**
+    - Уникальные `title`, `description`, `canonical`, OpenGraph и Schema.org JSON-LD (`WebSite`, `ProfilePage`).
+- **Автономная база данных:** встроенный драйвер SQLite без CGO (`modernc.org/sqlite`) и автоматическое применение SQL-миграций при старте (`goose`).
+
+## Стек технологий
+
+- **Язык:** Go (1.27+)
+- **Роутер и middleware:** `go-chi/chi/v5`
+- **Шаблонизатор:** `CloudyKit/jet/v6`
+- **База данных и миграции:** SQLite (`modernc.org/sqlite`) + `pressly/goose/v3`
+- **Фронтенд:** оригинальная адаптивная вёрстка (HTML5, CSS3, jQuery, Fancybox v2)
 
 ## Структура проекта
 
 ```text
-├── cmd/
-│   └── app/
-│       └── main.go              # Точка входа и инъекция метаданных сборки (-ldflags)
+├── cmd/app/                     # Точка входа приложения
 ├── internal/
 │   ├── app/
-│   │   ├── app.go               # Инициализация зависимостей и graceful shutdown
-│   │   ├── routes.go            # Настройка роутера и middleware
-│   │   ├── config/              # Загрузка и валидация конфигурации
-│   │   ├── handlers/            # HTTP-обработчики и рендеринг шаблонов
+│   │   ├── config/              # Загрузка конфигурации из переменных окружения (.env)
+│   │   ├── handlers/            # HTTP-хендлеры страниц, редиректов и формы (HTML + AJAX)
 │   │   ├── middleware/          # Кастомные middleware (MethodOverride и др.)
-│   │   ├── models/              # Модели данных и HTMLTemplateData
-│   │   └── repository/          # Слой работы с данными (inmemory, sqlite)
-│   └── service/                 # Бизнес-логика приложения
-├── migrations/                  # SQL-миграции
-├── pkg/
-│   ├── httpserver/              # Обертка над net/http.Server с таймаутами
-│   ├── logger/                  # Абстракция над uber-go/zap
-│   └── sqlite/                  # Подключение к SQLite (WAL, busy_timeout, foreign_keys)
-├── static/                      # CSS, JS, изображения (в продакшене отдает Caddy)
-├── views/                       # HTML-шаблоны Jet
-└── .env.example                 # Пример конфигурации окружения
+│   │   ├── models/              # Модели данных портфолио, страниц и заявок
+│   │   ├── repository/sqlite/   # Слой работы с SQLite
+│   │   ├── app.go               # Инициализация зависимостей и HTTP-сервера
+│   │   └── routes.go            # Конфигурация маршрутов и раздача статики
+│   └── service/                 # Бизнес-логика и валидация
+├── migrations/                  # SQL-миграции схемы БД и стартового каталога работ
+├── pkg/logger/                  # Структурированное логирование (zap)
+├── static/                      # Статические ресурсы (CSS, JS, библиотеки, изображения работ, архивные макеты /v/*)
+└── views/                       # HTML-шаблоны Jet (layouts/base.jet, home.jet, work.jet и др.)
 ```
 
----
+## Быстрый старт (локально)
 
-## Быстрый старт (локальная разработка)
-
-1. Создайте новый проект из шаблона и поменяйте имя модуля в `go.mod` и импортах:
+1. Клонируйте репозиторий и создайте файл конфигурации `.env`:
    ```bash
-   go mod edit -module my-project
+   git clone https://github.com/webkimru/go-arvision
+   cd go-arvision
+   cp .env.example .env
    ```
 
-2. Скопируйте файл окружения и запустите сервер:
+2. Убедитесь, что в `.env` для локальной разработки включён режим `debug` (чтобы шаблоны Jet перечитывались без перезапуска сервера):
+   ```env
+   APP_LOG_LEVEL=debug
+   APP_HTTP_PORT=8080
+   APP_DB_PATH=./data.db
+   APP_VIEWS_DIR=./views
+   APP_STATIC_DIR=./static
+   ```
+
+3. Запустите приложение:
    ```bash
-   cp .env.example .env
    go run ./cmd/app
    ```
+   При первом запуске автоматически создастся файл `data.db` и применятся все миграции из папки `migrations/`. Сайт будет доступен по адресу `http://localhost:8080`.
 
-3. Откройте в браузере `http://localhost:8080`.
+## Проверки и сборка под Linux
 
----
+Запуск линтера, тестов и сборка статического бинарника под Linux (`amd64`):
 
-## Переменные окружения
-
-| Переменная | По умолчанию | Описание |
-| :--- | :--- | :--- |
-| `APP_LOG_LEVEL` | `info` | Уровень логирования (`debug`, `info`, `warn`, `error`). При `debug` шаблоны перечитываются с диска на каждый запрос. |
-| `APP_HTTP_PORT` | `8080` | Локальный порт HTTP-сервера (за прокси Caddy). |
-| `APP_DB_PATH` | `./data.db` | Путь к файлу базы данных SQLite. |
-| `APP_VIEWS_DIR` | `./views` | Путь к директории с шаблонами `.jet`. |
-| `APP_STATIC_DIR` | `./static` | Путь к директории со статическими файлами. |
-
----
-
-## Шпаргалка по разработке
-
-* **Получение реального IP клиента в обработчиках** (за прокси Caddy):
-  ```go
-  ip := chimw.GetClientIP(r.Context())
-  ```
-* **Эмуляция `PUT`, `PATCH`, `DELETE` в HTML-формах:**
-  Добавьте внутрь `<form method="POST">` скрытое поле:
-  ```html
-  <input type="hidden" name="_method" value="PUT">
-  ```
-* **Проверка линтером и запуск тестов:**
-  ```bash
-  golangci-lint run ./... && go test ./...
-  ```
-
----
-
-## Сборка и деплой на Linux (Ubuntu x86_64)
-
-### 1. Сборка бинарника на macOS под Linux
 ```bash
-CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
-  -ldflags="-s -w -X 'main.buildVersion=$(git describe --tags --always)' -X 'main.buildDate=$(date -u +%Y-%m-%dT%H:%M:%SZ)' -X 'main.buildCommit=$(git rev-parse --short HEAD)'" \
-  -o bin/app ./cmd/app
+golangci-lint run ./...
+go test ./...
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o arvision-linux-amd64 ./cmd/app
 ```
 
-### 2. Структура на сервере (`/opt/apps/<site>`)
-```text
-/opt/apps/<site>/
-├── app          # Скомпилированный бинарник
-├── .env         # Переменные окружения продакшена (APP_LOG_LEVEL=info, APP_HTTP_PORT=8083)
-├── data.db      # База данных SQLite
-├── views/       # HTML-шаблоны
-└── static/      # Статические файлы (отдаются напрямую через Caddy)
-```
+## Деплой в продакшен (systemd + Caddy)
 
-### 3. Юнит-файл `systemd` (`/etc/systemd/system/<site>.service`)
-```ini
-[Unit]
-Description=<Site Name> Web Application
-After=network.target
+1. Скопируйте на сервер бинарник `arvision`, директории `views/` и `static/`, а также создайте рабочую директорию `data/` для SQLite:
+   ```bash
+   mkdir -p /opt/apps/arvision/data
+   ```
 
-[Service]
-Type=simple
-User=www-data
-Group=www-data
-WorkingDirectory=/opt/apps/<site>
-EnvironmentFile=/opt/apps/<site>/.env
-ExecStart=/opt/apps/<site>/app
-Restart=always
-RestartSec=3
+2. Создайте `/opt/apps/arvision/.env`:
+   ```env
+   APP_LOG_LEVEL=info
+   APP_HTTP_PORT=8081
+   APP_DB_PATH=/opt/apps/arvision/data/arvision.db
+   APP_VIEWS_DIR=/opt/apps/arvision/views
+   APP_STATIC_DIR=/opt/apps/arvision/static
+   ```
 
-[Install]
-WantedBy=multi-user.target
-```
+3. Настройте юнит `/etc/systemd/system/arvision.service` от пользователя `www-data` и запустите сервис (`systemctl enable --now arvision`).
 
-### 4. Конфигурация `Caddyfile`
-```caddyfile
-example.com, www.example.com {
-    handle /static/* {
-        root * /opt/apps/<site>
-        file_server
+4. В `Caddyfile` настройте прямую раздачу статики и проксирование динамических маршрутов на Go-приложение:
+   ```caddyfile
+    www.arvision.ru {
+        redir https://arvision.ru{uri} permanent
     }
 
-    handle {
-        reverse_proxy localhost:8083
+    arvision.ru {
+        encode zstd gzip
+
+        # Legacy SEO 301 redirects
+        redir /ob-avtore /about permanent
+        redir /ob-avtore/ /about permanent
+        redir /portfolio / permanent
+        redir /portfolio/ / permanent
+
+        # Remove trailing slash (except root / and static HTML demos under /v/*)
+        @trailingSlash {
+            path_regexp slash ^/(.+)/$
+            not path /v/*
+        }
+        redir @trailingSlash /{re.slash.1} permanent
+
+        # Serve static files directly from disk
+        @static path /i/* /libs/* /js/* /v/* /_fonts.css /_header.css /_main.css /_media.css /compiled.min.css /compiled.min.ie.css
+        handle @static {
+            root * /opt/apps/arvision/static
+            file_server
+        }
+
+        # Proxy dynamic routes to Go app
+        handle {
+            reverse_proxy 127.0.0.1:8081
+        }
     }
-}
-```
+   ```
+
+## Лицензия
+
+Код приложения распространяется под лицензией MIT. Контент, дизайн и материалы портфолио принадлежат Алексею Якимчуку.
