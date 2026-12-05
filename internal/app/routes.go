@@ -31,6 +31,8 @@ func NewRoutes(h *handlers.Handlers, staticDir string, l *logger.Log) *Routes {
 
 // Routes builds and returns the configured chi.Mux router.
 func (r *Routes) Routes() http.Handler {
+	const honeypotSuccessMsg = "Спасибо! Ваше сообщение принято. Я свяжусь с вами в ближайшее время."
+
 	mux := chi.NewRouter()
 
 	mux.Use(chimw.Recoverer)
@@ -41,13 +43,16 @@ func (r *Routes) Routes() http.Handler {
 	mux.Get("/about", r.handlers.AboutHTML)
 	mux.Get("/contacts", r.handlers.ContactsHTML)
 	mux.Get("/order", r.handlers.OrderHTML)
-	mux.Post("/order", func(w http.ResponseWriter, req *http.Request) {
-		if middleware.IsAJAX(req) {
-			r.handlers.OrderAJAXPost(w, req)
-			return
-		}
-		r.handlers.OrderPost(w, req)
-	})
+	// Inquiry form: silently drop spam via hidden "website" honeypot field,
+	// then dispatch to AJAX or standard HTML handler.
+	mux.With(middleware.Honeypot("website", honeypotSuccessMsg)).
+		Post("/order", func(w http.ResponseWriter, req *http.Request) {
+			if middleware.IsAJAX(req) {
+				r.handlers.OrderAJAXPost(w, req)
+				return
+			}
+			r.handlers.OrderPost(w, req)
+		})
 
 	// Portfolio item pages & short links
 	mux.Get("/portfolio/{year}", r.handlers.PortfolioYearHTML)

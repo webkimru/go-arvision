@@ -55,6 +55,9 @@
                     <input type="text" name="phone" placeholder="*Номер телефона..." value="{{ .Data != nil ? .Data.Phone : "" }}" required />
                     <input type="text" name="email" placeholder="E-mail..." value="{{ .Data != nil ? .Data.Email : "" }}" />
                     <textarea name="order" placeholder="Тут может быть ваш вопрос...">{{ .Data != nil ? .Data.Message : "" }}</textarea>
+                    <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+                        <input type="text" name="website" tabindex="-1" autocomplete="off" value="">
+                    </div>
                     <button type="submit" id="send" class="btn-order">Отправить</button>
                     {{ end }}
                 </form>
